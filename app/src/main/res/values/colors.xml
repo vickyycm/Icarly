@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icarly_blue">#29ABE2</color>
+    <color name="icarly_pink">#F72585</color>
+    <color name="icarly_yellow">#FFD60A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="dark_text">#1A1A2E</color>
+    <color name="light_bg">#E8F4FD</color>
+</resources>
