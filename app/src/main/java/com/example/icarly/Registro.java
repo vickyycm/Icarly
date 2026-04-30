@@ -1,24 +1,46 @@
 package com.example.icarly;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class Registro extends AppCompatActivity {
+
+    EditText etNombre, etUsuario, etContrasena;
+    Button btnCrearCuenta;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_registro);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        etNombre       = findViewById(R.id.etNombre);
+        etUsuario      = findViewById(R.id.etUsuario);
+        etContrasena   = findViewById(R.id.etContrasena);
+        btnCrearCuenta = findViewById(R.id.btnCrearCuenta);
+
+        btnCrearCuenta.setOnClickListener(v -> {
+            String nombre  = etNombre.getText().toString().trim();
+            String usuario = etUsuario.getText().toString().trim();
+            String pass    = etContrasena.getText().toString().trim();
+
+            if (nombre.isEmpty() || usuario.isEmpty() || pass.isEmpty()) {
+                Toast.makeText(this, "Completá todos los campos", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            SharedPreferences prefs = getSharedPreferences("datos_usuario", MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putString("NOMBRE", nombre);
+            editor.putString("USUARIO", usuario);
+            editor.putString("PASSWORD", pass);
+            editor.apply(); // guarda los cambios
+
+            Toast.makeText(this, "¡Cuenta creada! Ahora iniciá sesión", Toast.LENGTH_SHORT).show();
+            finish();
         });
     }
 }

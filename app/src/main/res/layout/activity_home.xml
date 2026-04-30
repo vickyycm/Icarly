@@ -5,21 +5,21 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/fondo"
     tools:context=".Home">
 
-    <TextView
-        android:id="@+id/textView2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="iCarly"
-        android:textColor="@color/icarly_pink"
-        android:textSize="70sp"
-        android:textStyle="bold"
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="337dp"
+        android:layout_height="151dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/fotologo"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.493"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.09" />
+        app:layout_constraintVertical_bias="0.064" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
     android:layout_width="319dp"
@@ -122,4 +122,19 @@
             app:layout_constraintVertical_bias="0.804" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <Button
+        android:id="@+id/btnVolver2"
+        android:layout_width="156dp"
+        android:layout_height="45dp"
+        android:backgroundTint="@color/dark_text"
+        android:text="Cerrar sesión"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.959" />
 </androidx.constraintlayout.widget.ConstraintLayout>

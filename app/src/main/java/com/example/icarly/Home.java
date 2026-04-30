@@ -1,24 +1,41 @@
 package com.example.icarly;
 
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.Button;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class Home extends AppCompatActivity {
+
+    TextView tvNombre;
+    Button btnVerVideos, btnVolver2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_home);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        tvNombre    = findViewById(R.id.tvNombre);
+        btnVerVideos = findViewById(R.id.btnVerVideos);
+        btnVolver2   = findViewById(R.id.btnVolver2);
+
+        String nombre = getIntent().getStringExtra("NOMBRE");
+
+        if (nombre != null && !nombre.isEmpty()) {
+            tvNombre.setText("¡Hola, " + nombre + "!");
+        }
+
+        btnVerVideos.setOnClickListener(v -> {
+            Intent intent = new Intent(this, Biblioteca.class);
+            startActivity(intent);
+        });
+
+        btnVolver2.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
         });
     }
 }
